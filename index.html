@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gliamed de um .mp3 de aula a uma plataforma</title>
-  <meta name="description" content="A evolução do Gliamed, contada pelo git: de um script de Colab que virava aula em estudo, a uma plataforma com 34 tabelas, 161 rotas e um motor cognitivo próprio, quase toda erguida em três semanas.">
+  <title>Gliamed: de um .mp3 de aula a uma plataforma de estudo</title>
+  <meta name="description" content="A história do Gliamed: criado por um estudante de medicina para resolver um problema que era dele. De um áudio de aula a uma plataforma de estudo com motor cognitivo próprio.">
   <meta name="theme-color" content="#b15f2c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gliamed, de um .mp3 de aula a uma plataforma">
-  <meta property="og:description" content="469 dias e 249 commits. Um script pessoal que virou SaaS em três semanas. A história contada pelo git.">
+  <meta property="og:title" content="Gliamed: de um .mp3 de aula a uma plataforma de estudo">
+  <meta property="og:description" content="Feito por um estudante de medicina para um problema que era dele. O que o Git registra, e o que ele não registra.">
   <meta property="og:locale" content="pt_BR">
   <style>
     :root {
@@ -108,18 +108,30 @@
     .metric .before { font-family: var(--mono); font-size: 14px; color: var(--faint); }
     .metric .to { color: var(--faint); font-family: var(--mono); }
     .metric .after { font-family: var(--mono); font-size: clamp(1.5rem, 3.2vw, 1.9rem); font-weight: 700; color: var(--brand); letter-spacing: -0.02em; line-height: 1; }
-    .close { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 44px; }
-    .close blockquote { margin: 0; font-size: clamp(1.3rem, 3.2vw, 1.9rem); line-height: 1.32; letter-spacing: -0.02em; font-weight: 600; max-width: 30ch; text-wrap: balance; }
-    .close blockquote em { font-style: normal; color: var(--brand); }
-    .close .seed { margin-top: 22px; color: var(--muted); max-width: var(--wrap); text-wrap: pretty; }
-    .close .seed code { font-family: var(--mono); font-size: 0.92em; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+    .story { border-top: 1px solid var(--line); padding-top: clamp(44px, 6vw, 72px); }
+    .story .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand); margin: 0 0 16px; }
+    .story h2 { font-size: clamp(1.8rem, 4.6vw, 2.7rem); letter-spacing: -0.03em; font-weight: 800; line-height: 1.04; margin: 0; text-wrap: balance; }
+    .story .pull { font-size: clamp(1.35rem, 3.2vw, 1.9rem); line-height: 1.28; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); margin: 22px 0 0; max-width: 26ch; text-wrap: balance; }
+    .story .pull em { font-style: normal; color: var(--brand); }
+    .story .body { max-width: 60ch; margin-top: 24px; }
+    .story .body p { font-size: clamp(1.06rem, 2vw, 1.2rem); line-height: 1.66; color: var(--ink); margin: 20px 0 0; text-wrap: pretty; }
+    .story .body p:first-child { margin-top: 0; }
+    .story .body p.soft { color: var(--muted); }
+    .story .body b { font-weight: 700; }
+    .story .body .name { color: var(--brand); font-weight: 600; }
+    .story .body .q { font-weight: 600; color: var(--ink); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 30ch; }
+    .finale { border-top: 1px solid var(--line); margin-top: clamp(44px, 6vw, 64px); padding-top: clamp(44px, 6vw, 64px); }
+    .finale p { font-size: clamp(1.15rem, 2.5vw, 1.55rem); line-height: 1.4; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); margin: 16px 0 0; max-width: 34ch; text-wrap: balance; }
+    .finale p:first-child { margin-top: 0; }
+    .finale p.soft { font-weight: 400; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.3rem); max-width: 46ch; }
     .cta-wrap { margin-top: 32px; }
     .cta { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: 0.01em; color: var(--on-brand); background: var(--brand); text-decoration: none; padding: 13px 22px; border-radius: 10px; transition: transform .15s ease, background .15s ease; }
     .cta:hover { background: var(--brand-deep); transform: translateY(-1px); }
     .cta:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
     .cta .a { transition: transform .15s ease; }
     .cta:hover .a { transform: translateX(3px); }
-    footer { margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer { margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; }
+    footer i { color: var(--brand); font-style: normal; }
     @media (max-width: 560px) { .chart { height: 150px; } .val { font-size: 10px; } .ms { grid-template-columns: 74px 1fr; gap: 12px; } }
     @media (prefers-reduced-motion: reduce) { .bar { animation: none; } .cta, .cta .a { transition: none; } }
   </style>
@@ -127,9 +139,9 @@
 <body>
   <main class="page">
     <header class="hero">
-      <p class="eyebrow">Gliamed · nossa pequena história.</p>
+      <p class="eyebrow">Sobre o Gliamed</p>
       <h1>De um <em>.mp3</em> de aula a uma plataforma inteira.</h1>
-      <p class="lede">469 dias. 249 commits. Mas a linha não é reta, são <b>três projetos no mesmo repositório</b>: um script que resolvia o estudo de uma pessoa, uma plataforma erguida em três semanas, e um produto sendo blindado para o mundo. A ideia nunca mudou. Só a escala.</p>
+      <p class="lede">Sou estudante de medicina. Criei o Gliamed para resolver um problema que era meu: virar horas de aula gravada em material de estudo sem gastar outras tantas horas nisso. O primeiro arquivo do projeto foi, literalmente, um áudio de aula: <b>digestorio.mp3</b>. Por muito tempo, foi uma ferramenta só minha.</p>
       <div class="anchors">
         <span><b>21/04/2025</b> · digestorio.mp3</span>
         <span class="arrow">→</span>
@@ -141,10 +153,10 @@
       <div class="sec-head"><span class="num">01</span><h2>O pulso do projeto, mês a mês</h2></div>
       <div class="chart-card">
         <div class="chart" id="chart"></div>
-        <div class="chart-axis"><span>abr 2025</span><span>&mdash; período esparso &mdash;</span><span>jul 2026</span><span>ago</span></div>
+        <div class="chart-axis"><span>abr 2025</span><span>(período esparso)</span><span>jul 2026</span><span>ago</span></div>
         <p class="chart-note">Repare no pico. <b>Um único mês concentra 98 dos 249 commits</b>, quase 40% do projeto, em três semanas.</p>
         <div class="legend">
-          <span><i class="dot" style="background:var(--era1)"></i> Era 1 · o script (abr/25–jun/26)</span>
+          <span><i class="dot" style="background:var(--era1)"></i> Era 1 · o script (abr/25 a jun/26)</span>
           <span><i class="dot" style="background:var(--era2)"></i> Era 2 · a plataforma (jul/26)</span>
           <span><i class="dot" style="background:var(--era3)"></i> Era 3 · produção (ago/26)</span>
         </div>
@@ -155,8 +167,8 @@
       <div class="era">
         <span class="era-tag" style="color:var(--era1)"><i class="chip" style="background:var(--era1)"></i> Era 1</span>
         <h3>O script pessoal</h3>
-        <div class="span">abr 2025 – jun 2026 · ~14 meses · Colab + Streamlit</div>
-        <p>Começou como um caderno do Google Colab e um app Streamlit, para uso próprio. Transcrevia as <b>gravações das suas próprias aulas</b> e devolvia resumo, questões e flashcards. Meses com um commit. Meses com nenhum. Não havia banco, API nem front, havia prompts em <span style="color:var(--muted)">.txt</span> e aulas processadas na mão.</p>
+        <div class="span">abr 2025 a jun 2026 · ~14 meses · Colab + Streamlit</div>
+        <p>Começou como um caderno do Google Colab e um app Streamlit, para uso próprio. Transcrevia as <b>gravações das minhas próprias aulas</b> e devolvia resumo, questões e flashcards. Meses com um commit. Meses com nenhum. Não havia banco, API nem front, havia prompts em <span style="color:var(--muted)">.txt</span> e aulas processadas na mão.</p>
         <div class="files">
           <span class="file">digestorio<b>.mp3</b></span>
           <span class="file">Histologia Digestorio</span>
@@ -173,14 +185,14 @@
         <span class="era-tag" style="color:var(--era2)"><i class="chip" style="background:var(--era2)"></i> Era 2</span>
         <h3>A plataforma</h3>
         <div class="span">julho 2026 · ~3 semanas · 98 commits · a virada</div>
-        <p>Quase tudo que é o Gliamed nasceu num único mês. Em três semanas, o script virou <b>SaaS multiusuário</b>, banco, autenticação, pagamento, motor cognitivo, ingestão de provas, CI/CD e testes. Nesta ordem:</p>
+        <p>Quase tudo que é o Gliamed nasceu num único mês. Em três semanas, o script virou <b>SaaS multiusuário</b>, com banco, autenticação, pagamento, motor cognitivo, ingestão de provas, CI/CD e testes. Nesta ordem:</p>
         <div class="milestones">
-          <div class="ms"><span class="date">11/07</span><span class="what"><b>Modelos, frontend React, migrações</b> <span>— o esqueleto do app</span></span></div>
-          <div class="ms"><span class="date">12–13/07</span><span class="what"><b>FSRS + pipeline de IA</b> <span>— repetição espaçada e a geração via Gemini</span></span></div>
-          <div class="ms"><span class="date">19/07</span><span class="what"><b>Pagamentos Hotmart</b> <span>— virou negócio, não só ferramenta</span></span></div>
-          <div class="ms"><span class="date">20/07</span><span class="what"><b>Testes (pytest)</b> <span>— a rede de segurança</span></span></div>
-          <div class="ms"><span class="date">22/07</span><span class="what"><b>GLMD + deploy (Cloud Build)</b> <span>— ingestão de provas e o caminho até produção</span></span></div>
-          <div class="ms"><span class="date">30/07</span><span class="what"><b>GLEX™</b> <span>— o motor que mede o que cada aluno sabe</span></span></div>
+          <div class="ms"><span class="date">11/07</span><span class="what"><b>Modelos, frontend React, migrações.</b> <span>O esqueleto do app.</span></span></div>
+          <div class="ms"><span class="date">12 e 13/07</span><span class="what"><b>FSRS e o pipeline de IA.</b> <span>Repetição espaçada e a geração via Gemini.</span></span></div>
+          <div class="ms"><span class="date">19/07</span><span class="what"><b>Pagamentos Hotmart.</b> <span>Virou negócio, não só ferramenta.</span></span></div>
+          <div class="ms"><span class="date">20/07</span><span class="what"><b>Testes (pytest).</b> <span>A rede de segurança.</span></span></div>
+          <div class="ms"><span class="date">22/07</span><span class="what"><b>GLMD e o deploy (Cloud Build).</b> <span>Ingestão de provas e o caminho até produção.</span></span></div>
+          <div class="ms"><span class="date">30/07</span><span class="what"><b>GLEX™.</b> <span>O motor que mede o que cada aluno sabe.</span></span></div>
         </div>
       </div>
 
@@ -198,15 +210,15 @@
       <div class="repos">
         <div class="repo core">
           <div class="repo-top"><span class="repo-name">MPfSMI</span><span class="repo-badge">o núcleo</span></div>
-          <div class="repo-role">API FastAPI + web React <span>— o cérebro: banco, IA, GLEX, GLMD e pagamento</span></div>
+          <div class="repo-role">API FastAPI + web React. <span>O cérebro: banco, IA, GLEX, GLMD e pagamento.</span></div>
           <div class="repo-meta"><span>nasceu <b>11/07/2026</b></span><span><b>249</b> commits</span><span><b>608</b> arquivos</span></div>
         </div>
         <div class="grid-sat">
-          <div class="repo"><div class="repo-top"><span class="repo-name">gliamed-mobile</span><span class="repo-badge">app</span></div><div class="repo-role">App iOS + Android <span>(Expo · React Native), cliente nativo da API</span></div><div class="repo-meta"><span>nasceu <b>31/07</b></span><span><b>7</b> commits</span><span><b>211</b> arquivos</span></div></div>
-          <div class="repo"><div class="repo-top"><span class="repo-name">Gliamed-Content-Studio</span><span class="repo-badge">desktop</span></div><div class="repo-role">Electron offline <span>— extrai prova em PDF e gera o arquivo .glmd</span></div><div class="repo-meta"><span>nasceu <b>23/07</b></span><span><b>5</b> commits</span><span><b>73</b> arquivos</span></div></div>
-          <div class="repo"><div class="repo-top"><span class="repo-name">glex</span><span class="repo-badge">site</span></div><div class="repo-role">Página institucional do GLEX™ <span>— glex.glia.med.br</span></div><div class="repo-meta"><span>nasceu <b>31/07</b></span><span><b>6</b> commits</span><span><b>5</b> arquivos</span></div></div>
-          <div class="repo"><div class="repo-top"><span class="repo-name">gliamedpropostas</span><span class="repo-badge">site</span></div><div class="repo-role">Propostas comerciais <span>— o Gliamed indo vender</span></div><div class="repo-meta"><span>nasceu <b>29/07</b></span><span><b>11</b> commits</span><span><b>9</b> arquivos</span></div></div>
-          <div class="repo"><div class="repo-top"><span class="repo-name">landingpage-maker</span><span class="repo-badge">interno</span></div><div class="repo-role">Ferramenta de marketing <span>— bastidor, não faz parte do produto</span></div><div class="repo-meta"><span>nasceu <b>29/07</b></span><span><b>4</b> commits</span><span><b>41</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">gliamed-mobile</span><span class="repo-badge">app</span></div><div class="repo-role">App iOS + Android. <span>Cliente nativo da API (Expo, React Native).</span></div><div class="repo-meta"><span>nasceu <b>31/07</b></span><span><b>7</b> commits</span><span><b>211</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">Gliamed-Content-Studio</span><span class="repo-badge">desktop</span></div><div class="repo-role">Electron offline. <span>Extrai prova em PDF e gera o arquivo .glmd.</span></div><div class="repo-meta"><span>nasceu <b>23/07</b></span><span><b>5</b> commits</span><span><b>73</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">glex</span><span class="repo-badge">site</span></div><div class="repo-role">Página institucional do GLEX™. <span>glex.glia.med.br</span></div><div class="repo-meta"><span>nasceu <b>31/07</b></span><span><b>6</b> commits</span><span><b>5</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">gliamedpropostas</span><span class="repo-badge">site</span></div><div class="repo-role">Propostas comerciais. <span>O Gliamed indo vender.</span></div><div class="repo-meta"><span>nasceu <b>29/07</b></span><span><b>11</b> commits</span><span><b>9</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">landingpage-maker</span><span class="repo-badge">interno</span></div><div class="repo-role">Ferramenta de marketing. <span>Bastidor, não faz parte do produto.</span></div><div class="repo-meta"><span>nasceu <b>29/07</b></span><span><b>4</b> commits</span><span><b>41</b> arquivos</span></div></div>
         </div>
       </div>
     </section>
@@ -225,15 +237,45 @@
       </div>
     </section>
 
-    <div class="close">
-      <blockquote>Algo que funcionava para <em>uma pessoa</em> se transformou em algo que funciona para <em>milhares</em>.</blockquote>
-      <p class="seed">A semente nunca mudou. Aquele <code>digestorio.mp3</code> de 21 de abril de 2025 virando <code>resumo.pdf</code> + <code>questoes.pdf</code> é exatamente o que a plataforma faz hoje: aula entra, resumo + questões + flashcards saem. O que cresceu em volta, o GLEX medindo o que cada aluno sabe, o banco de questões compartilhado, o pagamento que fecha a conta, é a árvore. A semente é a mesma.</p>
+    <section class="story">
+      <p class="kicker">Entre um commit e outro</p>
+      <h2>O que o Git não registra</h2>
+      <p class="pull">O Git conta commits. <em>Não conta o resto.</em></p>
+      <div class="body">
+        <p>Entre um commit e outro, teve faculdade. Plantões. Provas. Dias em que não saiu uma linha de código.</p>
+        <p>Também teve uma perda.</p>
+        <p>Minha avó, <span class="name">Josefa Almeida</span>, não viu o Gliamed chegar onde chegou. O nome dela continua no rodapé desta página porque parte dessa história também pertence a ela.</p>
+        <p>Teve também um término de relacionamento.</p>
+        <p>Durante meses, achei que construir o Gliamed e tentar salvar aquela relação ocupavam o mesmo espaço da minha vida. No fim, um deles acabou. O outro continuou crescendo.</p>
+        <p class="soft">Hoje eu percebo que software também guarda fases da vida. Alguns commits foram escritos em dias felizes. Outros foram escritos em dias em que programar era a única coisa que eu conseguia fazer.</p>
+        <p>O Git registra apenas o horário do commit. Nunca o motivo.</p>
+      </div>
+    </section>
+
+    <section class="story">
+      <p class="kicker">A origem</p>
+      <h2>Por que ele existe</h2>
+      <div class="body">
+        <p>O Gliamed nunca nasceu para ser uma startup. Ele nasceu porque eu estava cansado de transformar horas de aula em horas de resumo.</p>
+        <p>A primeira versão fazia exatamente uma coisa: recebia um áudio de aula e devolvia material para estudar.</p>
+        <p>Quando aquilo funcionou comigo, veio a pergunta inevitável:</p>
+        <p class="q">"Se resolveu o meu problema, talvez resolva o de mais alguém."</p>
+        <p>Todo o resto veio depois: autenticação, pagamentos, GLEX™, aplicativo, banco de questões, infraestrutura em nuvem.</p>
+        <p><b>A ideia nunca mudou.</b> Só deixou de caber em um notebook do Google Colab.</p>
+      </div>
+    </section>
+
+    <div class="finale">
+      <p>O software que você vê hoje foi escrito por uma pessoa.</p>
+      <p class="soft">Em alguns dias ela estava aprendendo FastAPI. Em outros estava estudando medicina. Em outros estava vivendo coisas que nunca aparecem em gráficos de commits.</p>
+      <p>Ainda assim, todos os dias em que foi possível, houve um commit.</p>
+      <p class="soft">Talvez seja isso que esta página realmente conte.</p>
       <div class="cta-wrap"><a class="cta" href="https://glia.med.br">Veja o que a semente virou <span class="a">→</span></a></div>
     </div>
 
     <footer>
-      <span><i>in memorian: </i>Leleu - Josefa Almeida.</span>
-      <span>282 commits · 469 dias · 1 autor · 1 término</span>
+      <span><i>in memoriam: </i>Leleu, Josefa Almeida.</span>
+      <span>282 commits · 469 dias · 1 autor</span>
     </footer>
   </main>
 
