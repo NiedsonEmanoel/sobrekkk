@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gliamed de um .mp3 de aula a uma plataforma</title>
+  <meta name="description" content="A evolução do Gliamed, contada pelo git: de um script de Colab que virava aula em estudo, a uma plataforma com 34 tabelas, 161 rotas e um motor cognitivo próprio, quase toda erguida em três semanas.">
+  <meta name="theme-color" content="#b15f2c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gliamed, de um .mp3 de aula a uma plataforma">
+  <meta property="og:description" content="469 dias e 249 commits. Um script pessoal que virou SaaS em três semanas. A história contada pelo git.">
+  <meta property="og:locale" content="pt_BR">
+  <style>
+    :root {
+      --paper: #f3f1ee; --card: #fbfaf8; --ink: #1a1512; --muted: #6d655c; --faint: #a49a8f;
+      --line: #e5e0d9; --line-soft: #eeeae4; --brand: #b15f2c; --brand-deep: #8f4a1e;
+      --on-brand: #ffffff; --graphite: #45403a; --era1: #b8afa4; --era2: #b15f2c; --era3: #45403a;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --wrap: 74ch;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #14110f; --card: #1c1815; --ink: #f2ede7; --muted: #a79d92; --faint: #6f665c;
+        --line: #2a2420; --line-soft: #221d19; --brand: #d98f52; --brand-deep: #e6a56e;
+        --on-brand: #201308; --graphite: #cbc3b8; --era1: #5a534b; --era2: #d98f52; --era3: #cbc3b8;
+      }
+    }
+    :root[data-theme="light"] {
+      --paper: #f3f1ee; --card: #fbfaf8; --ink: #1a1512; --muted: #6d655c; --faint: #a49a8f;
+      --line: #e5e0d9; --line-soft: #eeeae4; --brand: #b15f2c; --brand-deep: #8f4a1e;
+      --on-brand: #ffffff; --graphite: #45403a; --era1: #b8afa4; --era2: #b15f2c; --era3: #45403a;
+    }
+    :root[data-theme="dark"] {
+      --paper: #14110f; --card: #1c1815; --ink: #f2ede7; --muted: #a79d92; --faint: #6f665c;
+      --line: #2a2420; --line-soft: #221d19; --brand: #d98f52; --brand-deep: #e6a56e;
+      --on-brand: #201308; --graphite: #cbc3b8; --era1: #5a534b; --era2: #d98f52; --era3: #cbc3b8;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; font-feature-settings: "kern" 1; }
+    .page { max-width: 960px; margin: 0 auto; padding: clamp(28px, 6vw, 76px) clamp(20px, 5vw, 56px); }
+    .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand); margin: 0; }
+    .hero { border-bottom: 1px solid var(--line); padding-bottom: clamp(30px, 5vw, 52px); }
+    .hero h1 { font-size: clamp(2.5rem, 7.5vw, 5rem); line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; margin: 18px 0 0; text-wrap: balance; }
+    .hero h1 em { font-style: normal; color: var(--brand); }
+    .lede { font-size: clamp(1.05rem, 2.3vw, 1.3rem); color: var(--muted); max-width: var(--wrap); margin: 22px 0 0; text-wrap: pretty; }
+    .lede b { color: var(--ink); font-weight: 600; }
+    .anchors { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; margin-top: 30px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .anchors b { color: var(--ink); font-weight: 600; }
+    .anchors .arrow { color: var(--brand); font-weight: 700; }
+    section { padding-top: clamp(40px, 6vw, 68px); }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); letter-spacing: -0.02em; font-weight: 700; margin: 0; text-wrap: balance; }
+    .sec-head .num { font-family: var(--mono); font-size: 13px; color: var(--faint); }
+    .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 3vw, 30px); }
+    .chart { display: grid; grid-template-columns: repeat(17, 1fr); align-items: end; gap: clamp(3px, 0.9vw, 8px); height: 190px; margin-top: 6px; }
+    .bar-wrap { position: relative; height: 100%; display: flex; align-items: flex-end; }
+    .bar { width: 100%; border-radius: 3px 3px 0 0; transform-origin: bottom; transform: scaleY(var(--h)); min-height: 2px; height: 100%; animation: grow 900ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); }
+    .bar.e1 { background: var(--era1); }
+    .bar.e2 { background: var(--era2); box-shadow: 0 0 0 1px color-mix(in srgb, var(--era2) 40%, transparent); }
+    .bar.e3 { background: var(--era3); }
+    .bar.zero { background: var(--line); height: 3px; transform: none; align-self: flex-end; opacity: .8; }
+    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(var(--h)); } }
+    .val { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .chart-axis { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--faint); letter-spacing: 0.02em; }
+    .chart-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); text-wrap: pretty; }
+    .chart-note b { color: var(--ink); font-weight: 600; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; }
+    .era { border-top: 1px solid var(--line); padding-top: 30px; margin-top: 40px; }
+    .era:first-of-type { margin-top: 0; }
+    .era-tag { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .era-tag .chip { width: 10px; height: 10px; border-radius: 2px; }
+    .era h3 { font-size: clamp(1.5rem, 3.6vw, 2.15rem); letter-spacing: -0.025em; font-weight: 800; margin: 12px 0 4px; text-wrap: balance; }
+    .era .span { font-family: var(--mono); font-size: 13px; color: var(--faint); }
+    .era p { color: var(--muted); max-width: var(--wrap); margin: 16px 0 0; text-wrap: pretty; }
+    .era p b { color: var(--ink); font-weight: 600; }
+    .files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .file { font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; }
+    .file b { color: var(--brand); font-weight: 600; }
+    .milestones { margin-top: 24px; border-top: 1px solid var(--line-soft); }
+    .ms { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+    .ms .date { font-family: var(--mono); font-size: 13px; color: var(--brand); font-weight: 600; }
+    .ms .what { font-size: 15px; }
+    .ms .what b { font-weight: 700; }
+    .ms .what span { color: var(--muted); }
+    .eco-lead { color: var(--muted); max-width: var(--wrap); margin: 0 0 26px; text-wrap: pretty; }
+    .eco-lead b { color: var(--ink); font-weight: 600; }
+    .repos { display: grid; gap: 12px; }
+    .repo { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 19px 22px; display: flex; flex-direction: column; gap: 11px; }
+    .repo.core { border-color: color-mix(in srgb, var(--brand) 48%, var(--line)); }
+    .repo-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .repo-name { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+    .repo.core .repo-name { color: var(--brand); }
+    .repo-badge { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+    .repo.core .repo-badge { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 40%, transparent); }
+    .repo-role { font-size: 14.5px; color: var(--ink); text-wrap: pretty; }
+    .repo-role span { color: var(--muted); }
+    .repo-meta { display: flex; gap: 6px 15px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+    .repo-meta b { color: var(--muted); font-weight: 600; }
+    .grid-sat { display: grid; grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); gap: 12px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 8px; }
+    .metric { background: var(--card); padding: 22px 20px; }
+    .metric .k { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .metric .row { display: flex; align-items: baseline; gap: 10px; }
+    .metric .before { font-family: var(--mono); font-size: 14px; color: var(--faint); }
+    .metric .to { color: var(--faint); font-family: var(--mono); }
+    .metric .after { font-family: var(--mono); font-size: clamp(1.5rem, 3.2vw, 1.9rem); font-weight: 700; color: var(--brand); letter-spacing: -0.02em; line-height: 1; }
+    .close { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 44px; }
+    .close blockquote { margin: 0; font-size: clamp(1.3rem, 3.2vw, 1.9rem); line-height: 1.32; letter-spacing: -0.02em; font-weight: 600; max-width: 30ch; text-wrap: balance; }
+    .close blockquote em { font-style: normal; color: var(--brand); }
+    .close .seed { margin-top: 22px; color: var(--muted); max-width: var(--wrap); text-wrap: pretty; }
+    .close .seed code { font-family: var(--mono); font-size: 0.92em; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+    .cta-wrap { margin-top: 32px; }
+    .cta { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: 0.01em; color: var(--on-brand); background: var(--brand); text-decoration: none; padding: 13px 22px; border-radius: 10px; transition: transform .15s ease, background .15s ease; }
+    .cta:hover { background: var(--brand-deep); transform: translateY(-1px); }
+    .cta:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    .cta .a { transition: transform .15s ease; }
+    .cta:hover .a { transform: translateX(3px); }
+    footer { margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 560px) { .chart { height: 150px; } .val { font-size: 10px; } .ms { grid-template-columns: 74px 1fr; gap: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .bar { animation: none; } .cta, .cta .a { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Gliamed · nossa pequena história.</p>
+      <h1>De um <em>.mp3</em> de aula a uma plataforma inteira.</h1>
+      <p class="lede">469 dias. 249 commits. Mas a linha não é reta, são <b>três projetos no mesmo repositório</b>: um script que resolvia o estudo de uma pessoa, uma plataforma erguida em três semanas, e um produto sendo blindado para o mundo. A ideia nunca mudou. Só a escala.</p>
+      <div class="anchors">
+        <span><b>21/04/2025</b> · digestorio.mp3</span>
+        <span class="arrow">→</span>
+        <span><b>03/08/2026</b> · SaaS em produção</span>
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-head"><span class="num">01</span><h2>O pulso do projeto, mês a mês</h2></div>
+      <div class="chart-card">
+        <div class="chart" id="chart"></div>
+        <div class="chart-axis"><span>abr 2025</span><span>&mdash; período esparso &mdash;</span><span>jul 2026</span><span>ago</span></div>
+        <p class="chart-note">Repare no pico. <b>Um único mês concentra 98 dos 249 commits</b>, quase 40% do projeto, em três semanas.</p>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--era1)"></i> Era 1 · o script (abr/25–jun/26)</span>
+          <span><i class="dot" style="background:var(--era2)"></i> Era 2 · a plataforma (jul/26)</span>
+          <span><i class="dot" style="background:var(--era3)"></i> Era 3 · produção (ago/26)</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="era">
+        <span class="era-tag" style="color:var(--era1)"><i class="chip" style="background:var(--era1)"></i> Era 1</span>
+        <h3>O script pessoal</h3>
+        <div class="span">abr 2025 – jun 2026 · ~14 meses · Colab + Streamlit</div>
+        <p>Começou como um caderno do Google Colab e um app Streamlit, para uso próprio. Transcrevia as <b>gravações das suas próprias aulas</b> e devolvia resumo, questões e flashcards. Meses com um commit. Meses com nenhum. Não havia banco, API nem front, havia prompts em <span style="color:var(--muted)">.txt</span> e aulas processadas na mão.</p>
+        <div class="files">
+          <span class="file">digestorio<b>.mp3</b></span>
+          <span class="file">Histologia Digestorio</span>
+          <span class="file">gliconeogenesebioquimica</span>
+          <span class="file">GerarFlashCards.txt</span>
+          <span class="file">Questoes.txt</span>
+          <span class="file">Resumo.txt</span>
+          <span class="file">ipynb · google colab</span>
+          <span class="file">.streamlit/config.toml</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <span class="era-tag" style="color:var(--era2)"><i class="chip" style="background:var(--era2)"></i> Era 2</span>
+        <h3>A plataforma</h3>
+        <div class="span">julho 2026 · ~3 semanas · 98 commits · a virada</div>
+        <p>Quase tudo que é o Gliamed nasceu num único mês. Em três semanas, o script virou <b>SaaS multiusuário</b>, banco, autenticação, pagamento, motor cognitivo, ingestão de provas, CI/CD e testes. Nesta ordem:</p>
+        <div class="milestones">
+          <div class="ms"><span class="date">11/07</span><span class="what"><b>Modelos, frontend React, migrações</b> <span>— o esqueleto do app</span></span></div>
+          <div class="ms"><span class="date">12–13/07</span><span class="what"><b>FSRS + pipeline de IA</b> <span>— repetição espaçada e a geração via Gemini</span></span></div>
+          <div class="ms"><span class="date">19/07</span><span class="what"><b>Pagamentos Hotmart</b> <span>— virou negócio, não só ferramenta</span></span></div>
+          <div class="ms"><span class="date">20/07</span><span class="what"><b>Testes (pytest)</b> <span>— a rede de segurança</span></span></div>
+          <div class="ms"><span class="date">22/07</span><span class="what"><b>GLMD + deploy (Cloud Build)</b> <span>— ingestão de provas e o caminho até produção</span></span></div>
+          <div class="ms"><span class="date">30/07</span><span class="what"><b>GLEX™</b> <span>— o motor que mede o que cada aluno sabe</span></span></div>
+        </div>
+      </div>
+
+      <div class="era">
+        <span class="era-tag" style="color:var(--era3)"><i class="chip" style="background:var(--era3)"></i> Era 3</span>
+        <h3>Produção</h3>
+        <div class="span">agosto 2026 · o produto encara o mundo real</div>
+        <p>A fase de aguentar desconhecidos. Captcha no cadastro e na recuperação, Cloudflare na frente do Cloud Run, trava de origem, o CSRF do app corrigido, o certificado de outubro defusado, e o menu de perfil redesenhado. Deixou de <b>funcionar para mim</b> e passou a <b>aguentar o mundo</b>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">02</span><h2>Não foi um repositório, foi uma constelação</h2></div>
+      <p class="eco-lead">Julho não produziu um projeto: produziu <b>seis</b>. Enquanto o núcleo subia, o app, o estúdio de conteúdo e os sites brotaram junto, todos entre <b>23 e 31 de julho</b>.</p>
+      <div class="repos">
+        <div class="repo core">
+          <div class="repo-top"><span class="repo-name">MPfSMI</span><span class="repo-badge">o núcleo</span></div>
+          <div class="repo-role">API FastAPI + web React <span>— o cérebro: banco, IA, GLEX, GLMD e pagamento</span></div>
+          <div class="repo-meta"><span>nasceu <b>11/07/2026</b></span><span><b>249</b> commits</span><span><b>608</b> arquivos</span></div>
+        </div>
+        <div class="grid-sat">
+          <div class="repo"><div class="repo-top"><span class="repo-name">gliamed-mobile</span><span class="repo-badge">app</span></div><div class="repo-role">App iOS + Android <span>(Expo · React Native), cliente nativo da API</span></div><div class="repo-meta"><span>nasceu <b>31/07</b></span><span><b>7</b> commits</span><span><b>211</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">Gliamed-Content-Studio</span><span class="repo-badge">desktop</span></div><div class="repo-role">Electron offline <span>— extrai prova em PDF e gera o arquivo .glmd</span></div><div class="repo-meta"><span>nasceu <b>23/07</b></span><span><b>5</b> commits</span><span><b>73</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">glex</span><span class="repo-badge">site</span></div><div class="repo-role">Página institucional do GLEX™ <span>— glex.glia.med.br</span></div><div class="repo-meta"><span>nasceu <b>31/07</b></span><span><b>6</b> commits</span><span><b>5</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">gliamedpropostas</span><span class="repo-badge">site</span></div><div class="repo-role">Propostas comerciais <span>— o Gliamed indo vender</span></div><div class="repo-meta"><span>nasceu <b>29/07</b></span><span><b>11</b> commits</span><span><b>9</b> arquivos</span></div></div>
+          <div class="repo"><div class="repo-top"><span class="repo-name">landingpage-maker</span><span class="repo-badge">interno</span></div><div class="repo-role">Ferramenta de marketing <span>— bastidor, não faz parte do produto</span></div><div class="repo-meta"><span>nasceu <b>29/07</b></span><span><b>4</b> commits</span><span><b>41</b> arquivos</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="num">03</span><h2>O salto, em números</h2></div>
+      <div class="metrics">
+        <div class="metric"><div class="k">Arquivos de código</div><div class="row"><span class="before">1 notebook</span><span class="to">→</span></div><div class="after">608</div></div>
+        <div class="metric"><div class="k">Backend (Python)</div><div class="row"><span class="before">0</span><span class="to">→</span></div><div class="after">26.419<span style="font-size:.55em;color:var(--muted)"> linhas</span></div></div>
+        <div class="metric"><div class="k">Frontend (TS/TSX)</div><div class="row"><span class="before">0</span><span class="to">→</span></div><div class="after">23.196<span style="font-size:.55em;color:var(--muted)"> linhas</span></div></div>
+        <div class="metric"><div class="k">Modelo de dados</div><div class="row"><span class="before">arquivos .txt</span><span class="to">→</span></div><div class="after">34<span style="font-size:.55em;color:var(--muted)"> tabelas</span></div></div>
+        <div class="metric"><div class="k">Superfície de API</div><div class="row"><span class="before">0</span><span class="to">→</span></div><div class="after">161<span style="font-size:.55em;color:var(--muted)"> rotas</span></div></div>
+        <div class="metric"><div class="k">Testes</div><div class="row"><span class="before">0</span><span class="to">→</span></div><div class="after">468<span style="font-size:.55em;color:var(--muted)"> passando</span></div></div>
+        <div class="metric"><div class="k">Migrações</div><div class="row"><span class="before">0</span><span class="to">→</span></div><div class="after">29</div></div>
+        <div class="metric"><div class="k">Plataformas</div><div class="row"><span class="before">Colab</span><span class="to">→</span></div><div class="after">web + app<span style="font-size:.5em;color:var(--muted)"> +4 repos</span></div></div>
+      </div>
+    </section>
+
+    <div class="close">
+      <blockquote>Algo que funcionava para <em>uma pessoa</em> se transformou em algo que funciona para <em>milhares</em>.</blockquote>
+      <p class="seed">A semente nunca mudou. Aquele <code>digestorio.mp3</code> de 21 de abril de 2025 virando <code>resumo.pdf</code> + <code>questoes.pdf</code> é exatamente o que a plataforma faz hoje: aula entra, resumo + questões + flashcards saem. O que cresceu em volta, o GLEX medindo o que cada aluno sabe, o banco de questões compartilhado, o pagamento que fecha a conta, é a árvore. A semente é a mesma.</p>
+      <div class="cta-wrap"><a class="cta" href="https://glia.med.br">Veja o que a semente virou <span class="a">→</span></a></div>
+    </div>
+
+    <footer>
+      <span><i>in memorian: </i>Leleu - Josefa Almeida.</span>
+      <span>282 commits · 469 dias · 1 autor · 1 término</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var data = [
+        { m: "abr/25", v: 48, e: 1 }, { m: "mai/25", v: 12, e: 1 }, { m: "jun/25", v: 1, e: 1 },
+        { m: "jul/25", v: 0, e: 1 },  { m: "ago/25", v: 47, e: 1 }, { m: "set/25", v: 12, e: 1 },
+        { m: "out/25", v: 7, e: 1 },  { m: "nov/25", v: 1, e: 1 },  { m: "dez/25", v: 5, e: 1 },
+        { m: "jan/26", v: 2, e: 1 },  { m: "fev/26", v: 0, e: 1 },  { m: "mar/26", v: 6, e: 1 },
+        { m: "abr/26", v: 0, e: 1 },  { m: "mai/26", v: 2, e: 1 },  { m: "jun/26", v: 0, e: 1 },
+        { m: "jul/26", v: 98, e: 2 }, { m: "ago/26", v: 8, e: 3 }
+      ];
+      var max = 98, chart = document.getElementById("chart");
+      if (!chart) return;
+      data.forEach(function (d, i) {
+        var wrap = document.createElement("div"); wrap.className = "bar-wrap";
+        var bar = document.createElement("div");
+        if (d.v === 0) { bar.className = "bar zero"; }
+        else {
+          bar.className = "bar e" + d.e;
+          bar.style.setProperty("--h", (d.v / max).toFixed(3));
+          bar.style.setProperty("--d", (i * 45) + "ms");
+          if (d.v >= 40) { var val = document.createElement("span"); val.className = "val"; val.textContent = d.v; wrap.appendChild(val); }
+        }
+        wrap.title = d.m + ": " + d.v + " commits";
+        wrap.appendChild(bar); chart.appendChild(wrap);
+      });
+    })();
+  </script>
+</body>
+</html>
